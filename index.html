@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizonte de sucesos — un descenso a un agujero negro</title>
+<meta name="description" content="Un agujero negro trazado en tiempo real en tu navegador con relatividad general. Desliza para caer.">
+<meta property="og:title" content="Horizonte de sucesos">
+<meta property="og:description" content="Cada píxel es un rayo de luz que se curva alrededor de un agujero negro, calculado en tu navegador. Desliza para caer.">
+<meta property="og:image" content="https://alexitous.github.io/horizonte/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='32' rx='30' ry='9' fill='%23ffb066'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23050505' stroke='%23ffd9b0' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<div id="loader" role="status">
+  <div class="loader-ring"></div>
+  <p class="mono" id="loader-text">Compilando el espacio-tiempo…</p>
+</div>
+
+<header class="top">
+  <a class="mark mono" href="#intro">HORIZONTE<span>/ un descenso</span></a>
+  <nav class="top-actions">
+    <button class="pill mono" id="btn-explore" type="button">Explorar libremente</button>
+    <button class="pill mono" id="btn-sound" type="button" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span>Sonido</button>
+  </nav>
+</header>
+
+<ol class="rail mono" aria-label="Capítulos">
+  <li data-i="0"><a href="#intro">Inicio</a></li>
+  <li data-i="1"><a href="#c1">Luz</a></li>
+  <li data-i="2"><a href="#c2">Disco</a></li>
+  <li data-i="3"><a href="#c3">Fotones</a></li>
+  <li data-i="4"><a href="#c4">Tiempo</a></li>
+  <li data-i="5"><a href="#c5">Marea</a></li>
+  <li data-i="6"><a href="#c6">Horizonte</a></li>
+</ol>
+
+<aside class="hud mono" aria-label="Telemetría">
+  <div class="hud-row"><span>distancia</span><b id="h-r">—</b></div>
+  <div class="hud-row"><span></span><b id="h-km" class="dim">—</b></div>
+  <div class="hud-row"><span>1 s tuyo</span><b id="h-dil">—</b></div>
+  <div class="hud-row"><span>v. de escape</span><b id="h-esc">—</b></div>
+  <div class="hud-row"><span>marea (1,8 m)</span><b id="h-tid">—</b></div>
+  <div class="mass" role="group" aria-label="Masa del agujero negro">
+    <button type="button" data-mass="10" class="on">10 M☉</button>
+    <button type="button" data-mass="4.3e6">Sgr A*</button>
+    <button type="button" data-mass="6.5e9">M87*</button>
+  </div>
+</aside>
+
+<main id="story">
+  <section id="intro" class="chapter intro" data-i="0">
+    <div class="copy">
+      <p class="kicker mono">Relatividad general · trazado en tiempo real</p>
+      <h1>Horizonte<br><em>de sucesos</em></h1>
+      <p class="lede">Cada píxel de esta pantalla es un rayo de luz que tu navegador está calculando ahora mismo mientras se curva alrededor de un agujero negro.</p>
+      <p class="cue mono"><span class="cue-line"></span>Desliza para caer</p>
+    </div>
+  </section>
+
+  <section id="c1" class="chapter" data-i="1">
+    <div class="copy">
+      <p class="num mono">01</p>
+      <h2>La luz no viaja<br>en línea recta</h2>
+      <p>Una masa así no «atrae» la luz: deforma el espacio por el que viaja. El arco que ves por encima de la sombra es la parte de atrás del disco de gas. Su luz pasa por encima del agujero y se dobla hacia ti.</p>
+      <p>Estás viendo la cara oculta sin moverte.</p>
+      <button class="toggle mono" type="button" data-toggle="lensing"><span class="dot"></span><span class="t-off">Ver sin relatividad</span><span class="t-on">Devolver la gravedad</span></button>
+    </div>
+  </section>
+
+  <section id="c2" class="chapter" data-i="2">
+    <div class="copy">
+      <p class="num mono">02</p>
+      <h2>Gas a la mitad de<br>la velocidad de la luz</h2>
+      <p>El gas no cae en línea recta: gira, se comprime y se calienta a millones de grados. En el borde interior del disco orbita a la mitad de la velocidad de la luz.</p>
+      <p>El lado que viene hacia ti brilla mucho más y vira al azul; el que se aleja se apaga y enrojece. Es el efecto Doppler relativista.</p>
+      <button class="toggle mono" type="button" data-toggle="doppler"><span class="dot"></span><span class="t-off">Apagar el Doppler</span><span class="t-on">Encender el Doppler</span></button>
+    </div>
+  </section>
+
+  <section id="c3" class="chapter" data-i="3">
+    <div class="copy">
+      <p class="num mono">03</p>
+      <h2>La esfera<br>de fotones</h2>
+      <p>A 1,5 veces el radio del horizonte la luz puede orbitar en círculo. Los rayos que rozan esa órbita dan una, dos, muchas vueltas antes de escapar y dibujan anillos cada vez más finos alrededor de la sombra.</p>
+      <p>Por eso la sombra parece tan grande: mide unas 2,6 veces el horizonte real.</p>
+    </div>
+  </section>
+
+  <section id="c4" class="chapter" data-i="4">
+    <div class="copy">
+      <p class="num mono">04</p>
+      <h2>El tiempo<br>se estira</h2>
+      <p>Cuanto más cerca estás, más despacio pasa tu tiempo comparado con el de alguien lejos. No lo notarías: tu reloj, tu pulso y tus pensamientos se frenan a la vez.</p>
+      <div class="clocks mono" aria-live="off">
+        <div><span>tu reloj</span><b id="clk-you">0,0 s</b></div>
+        <div><span>un reloj lejano</span><b id="clk-far">0,0 s</b></div>
+      </div>
+      <p class="fine mono">Para un observador suspendido a la distancia actual.</p>
+    </div>
+  </section>
+
+  <section id="c5" class="chapter" data-i="5">
+    <div class="copy">
+      <p class="num mono">05</p>
+      <h2>Espaguetización</h2>
+      <p>La gravedad tira más de tus pies que de tu cabeza. Esa diferencia, la fuerza de marea, depende del tamaño del agujero: cuanto más pequeño, más brutal cerca del horizonte.</p>
+      <p class="live">Ahora mismo: <b id="tid-live">—</b> de diferencia entre cabeza y pies <span id="tid-verdict" class="mono"></span></p>
+      <div class="mass mass-inline" role="group" aria-label="Masa del agujero negro">
+        <button type="button" data-mass="10" class="on">10 M☉ · estelar</button>
+        <button type="button" data-mass="4.3e6">Sgr A* · nuestra galaxia</button>
+        <button type="button" data-mass="6.5e9">M87* · la primera foto</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="c6" class="chapter" data-i="6">
+    <div class="copy">
+      <p class="num mono">06</p>
+      <h2>El punto<br><em>sin retorno</em></h2>
+      <p>Aquí ni la luz puede salir. La sombra ocupa casi todo tu campo de visión y el resto del universo se apila, azulado, en sus bordes.</p>
+      <p>No hay pared ni superficie. Nada avisa.</p>
+    </div>
+  </section>
+
+  <section id="end" class="chapter end" data-i="7">
+    <div class="copy">
+      <h2>Todo lo que cruza,<br><em>se queda.</em></h2>
+      <p>Lo que ocurre dentro no puede contarse desde fuera. Lo que acabas de ver, sí: tu pantalla ha trazado <b id="rays">—</b> rayos de luz por segundo, paso a paso, con las ecuaciones de Einstein.</p>
+      <div class="end-actions">
+        <button class="pill pill-solid mono" id="btn-again" type="button">Volver a caer</button>
+        <button class="pill mono" id="btn-explore2" type="button">Explorar libremente</button>
+      </div>
+      <p class="credits mono">WebGL2 sin librerías · métrica de Schwarzschild · disco delgado de Kepler · Doppler relativista y corrimiento gravitatorio · colores escalados al espectro visible.</p>
+    </div>
+  </section>
+</main>
+
+<div id="free" class="free mono" hidden>
+  <div class="free-panel">
+    <label>distancia <output id="o-dist"></output><input id="i-dist" type="range" min="0" max="1000" value="600"></label>
+    <label>inclinación <output id="o-incl"></output><input id="i-incl" type="range" min="-80" max="80" value="8"></label>
+    <label>rotación del disco <output id="o-spin"></output><input id="i-spin" type="range" min="0" max="300" value="100"></label>
+    <div class="free-toggles">
+      <button class="toggle" type="button" data-toggle="lensing"><span class="dot"></span>Relatividad</button>
+      <button class="toggle" type="button" data-toggle="doppler"><span class="dot"></span>Doppler</button>
+    </div>
+    <button class="pill pill-solid" id="btn-back" type="button">Volver a la historia</button>
+  </div>
+  <p class="free-hint">arrastra para orbitar · rueda o pellizca para acercarte</p>
+</div>
+
+<noscript><p class="nojs">Esta página necesita JavaScript y WebGL2.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "horizonte",
+  "private": true,
+  "type": "module",
+  "devDependencies": { "playwright-core": "^1.48.0" }
+}
